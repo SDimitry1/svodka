@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Новая часть Rockstar">
-<meta property="og:description" content="Виды нового зала, бара и комнат. Можно осмотреться по кругу и сравнить варианты с баром и без.">
+<meta property="og:description" content="Прогулка по новому залу, коридору и комнатам. Из каждого места можно осмотреться по кругу и сравнить варианты с баром и без.">
 <meta property="og:image" content="https://sdimitry1.github.io/svodka/rockstar/zal-bar.jpg">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap">
@@ -22,46 +22,54 @@ canvas,#pic,#back{position:fixed;inset:0;width:100%;height:100%}
 canvas{display:block;touch-action:none;cursor:grab;outline:none}canvas:active{cursor:grabbing}
 #back{background:center/cover no-repeat;filter:blur(38px) brightness(.42);transform:scale(1.15)}
 #pic{overflow:auto;scrollbar-width:none;display:flex;outline:none}#pic::-webkit-scrollbar{display:none}
-#pic img{display:block;margin:auto;flex:none;transition:opacity .25s;-webkit-user-drag:none;user-select:none}
+#frame{position:relative;margin:auto;flex:none}#pic img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none}
 header{position:fixed;left:0;right:0;top:0;padding:14px 18px 56px;display:flex;gap:12px 20px;align-items:flex-start;justify-content:space-between;pointer-events:none;background:linear-gradient(#0f0a09e0,#0f0a0900)}
 h1{margin:0;font:800 36px/.95 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
 #facts{margin:5px 0 0;font-size:16px;line-height:1.3}
-.seg{display:flex;flex:none;pointer-events:auto}.seg button:first-child{border-radius:22px 0 0 22px}.seg button:last-child{border-radius:0 22px 22px 0}
-footer{position:fixed;left:0;right:0;bottom:0;padding:64px 14px 14px;background:linear-gradient(#0f0a0900,#0f0a09eb 62%);pointer-events:none}
+.seg{display:flex;flex:none;pointer-events:auto}.seg button{border-radius:0}.seg button:first-child{border-radius:22px 0 0 22px}.seg button:last-child{border-radius:0 22px 22px 0}
+footer{position:fixed;left:0;right:0;bottom:0;padding:60px 14px 12px;background:linear-gradient(#0f0a0900,#0f0a09eb 62%);pointer-events:none}
 #line{display:flex;gap:10px;align-items:center;justify-content:center;max-width:860px;margin:0 auto 12px}
-#cap{margin:0;flex:1;text-align:center;text-wrap:balance}
+#ah{outline:0}
+#cap{margin:0;flex:1;text-align:center;text-wrap:balance;text-shadow:0 0 2px #0f0a09,0 0 7px #0f0a09,0 0 16px #0f0a09}
 .arrow{flex:none;width:44px;padding:0;font-size:24px;pointer-events:auto}
 nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;width:fit-content;max-width:100%;margin:0 auto}nav::-webkit-scrollbar{display:none}
 nav button{flex:none;white-space:nowrap}
-#spots button{position:fixed;left:0;top:0;min-height:44px;background:#0f0a09c7;box-shadow:0 0 0 2px var(--neon);white-space:nowrap;will-change:transform;touch-action:none;user-select:none;-webkit-user-select:none}
+#foot{display:flex;gap:8px;justify-content:center;margin-top:10px}#info{pointer-events:auto}
+.dot{position:absolute;width:44px;padding:0;margin:-22px 0 0 -22px;background:none!important}.dot::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--neon);box-shadow:0 0 0 3px #0f0a09,0 0 14px 2px #ff6a3a88}.dot[aria-pressed=true]::after{background:var(--ink)}.dot:hover::after{inset:8px}
+#spots{position:relative;z-index:1}#spots button{position:fixed;left:0;top:0;min-height:44px;background:#0f0a09c7;box-shadow:0 0 0 2px var(--neon);white-space:nowrap;will-change:transform;touch-action:none;user-select:none;-webkit-user-select:none}
 #wait{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:12px 18px;border-radius:22px;background:#0f0a09d9}
+#hint{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);z-index:2;margin:0;padding:12px 20px;border-radius:22px;background:#0f0a09d9;text-align:center;white-space:nowrap;pointer-events:none;animation:away .6s 7s both}@keyframes away{to{opacity:0;visibility:hidden}}
 #about{position:fixed;inset:auto 0 0 0;margin:0 auto;width:min(100%,600px);max-width:none;max-height:86vh;overflow:auto;border:0;padding:24px 24px 28px;background:var(--wine);color:var(--ink);border-radius:18px 18px 0 0}#about::backdrop{background:#000a}
 #about h2{margin:0 0 12px;font:800 30px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}#about p{margin:0 0 12px}#about button{background:var(--ink);color:#1f100d;padding:0 26px}
 [hidden]{display:none!important}
-@media(max-width:700px){header{flex-direction:column;padding:10px 14px 44px}h1{font-size:30px}#facts{font-size:15px}.seg button{padding:0 14px;font-size:15px}footer{padding:56px 10px 12px}#line{margin-bottom:10px}#cap{font-size:15px}}
-@media(max-height:480px){header{flex-direction:row}h1{font-size:26px}#cap{display:none}#line{justify-content:space-between}}
+@media(max-width:700px){header{flex-direction:column;padding:10px 14px 44px}h1{font-size:30px}#facts{font-size:15px}.seg button{padding:0 14px;font-size:15px}footer{padding:52px 10px 10px}#line{margin-bottom:8px}#foot{margin-top:8px}#foot button{padding:0 14px;font-size:15px}#cap{font-size:15px}}
+@media(max-height:480px){header{flex-direction:row;justify-content:flex-start;gap:14px}h1{font-size:26px}.seg button,#foot button{padding:0 11px;font-size:14px}#cap{display:none}#line{justify-content:space-between}#foot{position:fixed;right:10px;top:10px;margin:0}}
+@media(max-height:480px) and (max-width:800px){#facts{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="back" aria-hidden="true"></div>
 <canvas id="gl" tabindex="0" hidden aria-label="Круговая фотография. Тяните, чтобы осмотреться. Стрелки на клавиатуре поворачивают взгляд"></canvas>
-<div id="pic" tabindex="0" hidden><img id="img" alt=""></div>
+<div id="pic" tabindex="0" hidden><div id="frame"><img id="img" alt=""><div id="dots"></div></div></div>
 <div id="spots"></div>
 <p id="wait" hidden role="status">Загружаю…</p>
-<header>
+<p id="hint">Тяните, чтобы осмотреться.<br>Метки ведут в другие места.</p>
+<header id="head">
   <div><h1>Новая часть Rockstar</h1><p id="facts" aria-live="polite"></p></div>
   <div class="seg" role="group" aria-label="Вариант"><button id="plain" aria-pressed="true">Без бара</button><button id="bar" aria-pressed="false">С баром</button></div>
 </header>
 <footer>
   <div id="line"><button class="arrow" id="prev" aria-label="Предыдущий вид">‹</button><p id="cap" aria-live="polite"></p><button class="arrow" id="next" aria-label="Следующий вид">›</button></div>
-  <nav id="nav" aria-label="Виды"></nav>
+  <nav id="nav" aria-label="Места"></nav>
+  <div id="foot"><div class="seg" role="group" aria-label="Что показать"><button id="walk">Прогулка</button><button id="foto">Фото</button><button id="plan">План</button></div><button id="info">О модели</button></div>
 </footer>
 <dialog id="about" aria-labelledby="ah">
-  <h2 id="ah">Что здесь точно, а что предложение</h2>
+  <h2 id="ah" tabindex="-1" autofocus>Что здесь точно, а что предложение</h2>
   <p>Стены, окна и двери взяты с чертежа 2021 года. Замера не было, высоты посчитаны по снимкам, поэтому размеры могут разойтись с настоящими.</p>
   <p>По снимкам нынешнего Rockstar сделаны кирпич, штукатурка с трещинами, пол, потолок, трубы, шторы, бар, коридор, а в комнатах красные диваны, леопардовые кресла и ковры. Из подборки дизайнеров взяты кожа диванов в зале, лампы, подсвечники и круглые столы.</p>
   <p>Без бара: 31 место в зале и 14 в комнатах, всего 45 за 10 столами. С баром: 24 места в зале и 14 в комнатах, всего 38 за 9 столами, плюс 3 стула у стойки и 3 у полки возле окна.</p>
+  <p>В прогулке девять мест в каждом варианте. Коридор и комнаты с баром и без него одинаковые. Проход в соседний зал в обоих вариантах закрыт, на его месте чёрная дощатая ниша.</p>
   <p>Слово на неоновой вывеске предварительное. Вид за окном собран по снимкам приблизительно.</p>
   <button id="close">Понятно</button>
 </dialog>
@@ -69,9 +77,21 @@ nav button{flex:none;white-space:nowrap}
 {
 const $ = id => document.getElementById(id);
 const FACTS = {plain: '45 мест за столами, из них 31 в зале', bar: '38 мест за столами и 6 барных стульев'};
-// v: только в этом варианте; f: файл или файлы по вариантам; x: какая часть кадра видна сначала на узком экране, от 0 до 1
-const VIEWS = [
-  {id: 'krug', v: 'plain', n: 'Осмотреться', pano: 'krug.jpg', small: 'krug-s.jpg', t: 'Круговая фотография из середины зала. Тяните в любую сторону.'},
+// Прогулка. at: место на плане в метрах; look: куда смотрим сначала, в градусах; go: куда ведут метки (место или [место, x, y], если оно за дверью); one: снимок один на оба варианта; v: только в этом варианте; turn: на сколько градусов вид сам поворачивается и возвращается (обычно 36)
+const PLACES = [
+  {id: 'o-vhod', n: 'Вход', at: [.85, 9.55], look: 155, go: ['o-zal', 'o-koridor', ['o-bolshaya', 0, 11]], t: 'Вход из нынешнего коридора. Впереди зал, сзади комнаты с PlayStation.'},
+  {id: 'o-zal', n: 'Начало зала', at: [1.15, 7.3], look: 137, go: ['o-okna', 'o-seredina', 'o-neon', 'o-stoika', 'o-vhod'], t: {plain: 'Отсюда виден весь зал: длинный стол, диваны у окон, неон.', bar: 'Отсюда виден весь зал: слева стойка, справа диваны у окон.'}},
+  {id: 'o-okna', n: 'У окон', at: [1.95, 4], look: 80, go: ['o-zal', 'o-seredina', 'o-neon', 'o-stoika'], t: 'Проход между диванами у окон и столом в центре.'},
+  {id: 'o-seredina', n: 'Середина зала', at: {plain: [3.3, 2.42], bar: [3.3, 1.88]}, look: 46, go: ['o-okna', 'o-neon', 'o-stoika', 'o-zal'], t: {plain: 'У торца длинного стола, за спиной окна торцевой стены.', bar: 'Между столом на четверых и диванами у торцевой стены.'}},
+  {id: 'o-neon', v: 'plain', n: 'У неона', at: [4.75, 5.2], look: 122, go: ['o-seredina', 'o-okna', 'o-zal'], t: 'Диваны под вывеской, сзади место официанта.'},
+  {id: 'o-stoika', v: 'bar', n: 'У стойки', at: [2.9, 4.15], look: 44, go: ['o-seredina', 'o-okna', 'o-zal'], t: 'Перед баром: стойка с тремя стульями, сзади стол на четверых.'},
+  {id: 'o-koridor', n: 'Коридор', at: [.75, 12.4], look: -4, turn: 9, go: [['o-malaya', .78, 14.2], ['o-bolshaya', 0, 11], 'o-vhod'], t: 'Прямо малая комната, сзади слева дверь в большую и выход в зал.'},
+  {id: 'o-bolshaya', one: 1, n: 'Большая комната', at: [-1.55, 10.85], look: -40, go: ['o-zony', ['o-koridor', 0, 11]], t: 'Десять мест, две зоны с PlayStation, между ними штора.'},
+  {id: 'o-zony', one: 1, n: 'Между зонами', at: [-1.95, 13.7], look: 200, go: ['o-bolshaya'], t: 'Середина большой комнаты, видны обе зоны.'},
+  {id: 'o-malaya', one: 1, n: 'Малая комната', at: [.78, 14.98], look: 5, go: [['o-koridor', .78, 13.8]], t: 'Четыре места, угловой диван и PlayStation.'}
+];
+// Фото. f: файл или файлы по вариантам; x: какая часть кадра видна сначала на узком экране, от 0 до 1
+const PHOTOS = [
   {id: 'vhod', n: 'Вход', f: 'vhod.jpg', x: .5, t: 'Вход из нынешнего коридора: проём в обожжённой доске с красным неоном, за ним новый зал.'},
   {id: 'zal', n: 'Зал', f: {plain: 'zal.jpg', bar: 'zal-bar.jpg'}, x: .62, t: {plain: 'Длинный стол на компанию, диваны у окон, пара диванов под неоном.', bar: 'Стойка у глухой стены, в середине стол на четверых, диваны у окон.'}},
   {id: 'neon', v: 'plain', n: 'Стол у неона', f: 'neon.jpg', x: .5, t: 'Два дивана напротив друг друга под вывеской.'},
@@ -80,44 +100,51 @@ const VIEWS = [
   {id: 'koridor', n: 'Коридор', f: 'koridor.jpg', x: .5, t: 'Слева дверь в большую комнату, прямо малая.'},
   {id: 'bolshaya', n: 'Большая комната', f: 'bolshaya.jpg', x: .4, t: 'Десять мест, две зоны с PlayStation, между ними штора.'},
   {id: 'ekrany', n: 'Большая, к экранам', f: 'ekrany.jpg', x: .7, t: 'Та же комната от окна: телевизоры, приставки на полках, справа дверь в коридор.'},
-  {id: 'malaya', n: 'Малая комната', f: 'malaya.jpg', x: .35, t: 'Четыре места, угловой диван и PlayStation.'},
-  {id: 'plan', n: 'План', f: {plain: 'plan.jpg', bar: 'plan-bar.jpg'}, x: .97, whole: 1, t: {plain: 'За столами 45 мест: 31 в зале и 14 в комнатах. Голубым показаны окна.', bar: 'За столами 38 мест: 24 в зале и 14 в комнатах. Ещё 3 стула у стойки и 3 у полки.'}}
+  {id: 'malaya', n: 'Малая комната', f: 'malaya.jpg', x: .35, t: 'Четыре места, угловой диван и PlayStation.'}
 ];
-// куда ведут метки на круговой фотографии: угол вправо и вверх в градусах
-const SPOTS = [{to: 'neon', yaw: 63, up: -9}, {to: 'okno', yaw: 184, up: -4}, {to: 'koridor', yaw: -17, up: -2}];
-let kind = 'plain', cur = null, tok = 0;
+const PLAN = {id: 'plan', n: 'План', f: {plain: 'plan.jpg', bar: 'plan-bar.jpg'}, x: .97, whole: 1, t: {plain: '45 мест: 31 в зале и 14 в комнатах. Нажмите на точку, чтобы осмотреться оттуда.', bar: '38 мест: 24 в зале и 14 в комнатах, ещё 6 барных стульев. Нажмите на точку, чтобы осмотреться оттуда.'}};
+let kind = 'plain', cur = null, place = PLACES[1], shot = PHOTOS[1], tok = 0;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const list = () => VIEWS.filter(v => !v.v || v.v === kind);
+const here = L => L.filter(v => !v.v || v.v === kind);
+const list = () => cur.go ? here(PLACES) : cur === PLAN ? [] : here(PHOTOS);
+const at = p => Array.isArray(p.at) ? p.at : p.at[kind];
+const file = p => p.id + (kind === 'bar' && !p.one && !p.v ? '-bar' : '');
 const pick = x => x && typeof x === 'object' ? x[kind] : x;
+const tall = () => innerWidth < innerHeight * .8;       // телефон в руке: план показываем вертикальный
 const src = n => (window.PICS || {})[n] || n;       // в версии одним файлом картинки лежат внутри страницы
 
 async function load(name, round) {
-  let u = src(name);
-  if (round && u === name) try { const r = await fetch(name); if (!r.ok) throw 0; u = URL.createObjectURL(await r.blob()); } catch { u = name; }       // иначе на закрытой странице браузер не отдаёт картинку в объёмный просмотр
-  return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+  let u = src(name), b = 0;
+  if (round && u === name) try { const r = await fetch(name); if (!r.ok) throw 0; u = b = URL.createObjectURL(await r.blob()); } catch { u = name; }       // иначе на закрытой странице браузер не отдаёт картинку в объёмный просмотр
+  return new Promise((ok, no) => { const i = new Image(); i.onload = () => { if (b) URL.revokeObjectURL(b); ok(i); }; i.onerror = no; i.src = u; });
 }
 
 /* ---------- обычные кадры ---------- */
 function fit() {
-  if (!cur || cur.pano) return;
-  const i = $('img'), W = innerWidth, H = innerHeight, r = i.naturalWidth / i.naturalHeight || 1.5, v = W / H;
+  if (!cur || cur.go) return;
+  const i = $('img'), W = innerWidth, H = innerHeight, r = i.naturalWidth / i.naturalHeight || 1.5, v = W / H; $('frame').style.margin = '';
+  if (cur === PLAN && r < 1) {       // весь план между шапкой и подписью
+    const a = $('bar').getBoundingClientRect().bottom + 12, b = $('cap').getBoundingClientRect().top - 10, h = Math.min(b - a, (W - 12) / r);
+    $('frame').style.height = h + 'px'; $('frame').style.width = h * r + 'px'; $('frame').style.margin = a + (b - a - h) / 2 + 'px auto 0'; $('pic').scrollTop = 0; return;
+  }
   const [w, h] = cur.whole ? (v > 1 ? [Math.min(W, H * 1.11 * r), Math.min(W / r, H * 1.11)] : [H * r, H]) : r > v ? [H * r, H] : v / r < 1.25 ? [W, W / r] : [H * r, H];
-  i.style.width = w + 'px'; i.style.height = h + 'px';
+  $('frame').style.width = w + 'px'; $('frame').style.height = h + 'px';
   $('pic').scrollLeft = (w - W) * (cur.x ?? .5); $('pic').scrollTop = (h - H) / 2;
 }
 async function photo(v) {
-  const my = ++tok, name = pick(v.f), t = setTimeout(() => { $('wait').hidden = false; }, 300);
+  const my = ++tok, up = v === PLAN && tall(), name = up ? pick(v.f).replace('.jpg', '-v.jpg') : pick(v.f), t = setTimeout(() => { $('wait').hidden = false; }, 300);
   try {
-    const i = await load(name); if (my !== tok) return;
+    const i = await load(name); if (my !== tok) return; v.up = up;
     $('gl').hidden = true; $('spots').replaceChildren(); $('pic').hidden = false;
-    $('img').src = i.src; $('img').alt = pick(v.t); $('back').style.backgroundImage = `url("${i.src}")`;
-    fit(); $('img').style.opacity = 1;
+    $('img').src = i.src; $('img').alt = pick(v.t); $('back').style.backgroundImage = v === PLAN ? 'none' : `url("${i.src}")`;
+    $('dots').replaceChildren(...(v === PLAN ? here(PLACES) : []).map(p => { const b = document.createElement('button'), [x, y] = at(p); b.className = 'dot'; b.title = p.n; b.ariaLabel = 'Осмотреться: ' + p.n; b.setAttribute('aria-pressed', p === place); [b.style.left, b.style.top] = (up ? [(x + 4.72) / .12, (17.5 - y) / .184] : [(40 + (17.75 - y) * 122) / 23, (420 + (7.35 - x) * 122) / 23]).map(q => q + '%'); b.onclick = () => open(p); return b; }));
+    fit();
   } catch { if (my === tok) $('cap').textContent = 'Картинка не загрузилась. Обновите страницу.'; }
   finally { clearTimeout(t); if (my === tok) $('wait').hidden = true; }
 }
 
 /* ---------- круговая фотография ---------- */
-const P = {yaw: innerWidth < innerHeight ? 52 : 40, up: -5, fov: 88, vx: 0, vy: 0, auto: !calm, ready: false};
+const P = {yaw: 0, up: -5, fov: 88, vx: 0, vy: 0, auto: false, own: false, wide: 36, end: 0, ready: false, to: null};       // auto: вид сам покачивается; own: человек уже крутит сам
 let gl, U;
 function start() {
   const c = $('gl'); gl = c.getContext('webgl', {alpha: false, antialias: false, powerPreference: 'high-performance'});
@@ -135,7 +162,7 @@ function start() {
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
   c.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; P.ready = false; });
-  c.addEventListener('webglcontextrestored', () => { if (cur?.pano) round(cur); });
+  c.addEventListener('webglcontextrestored', () => { if (cur?.go) round(cur, true); });
   return true;
 }
 function skin(i) {
@@ -146,27 +173,32 @@ function skin(i) {
 const rad = d => d * Math.PI / 180;
 const lens = () => { const W = innerWidth, H = innerHeight, k = Math.tan(rad(P.fov) / 2) / Math.max(W, H); return [W * k, H * k]; };
 function draw() {
-  if (!gl || !P.ready || !cur?.pano) return;
+  if (!gl || !P.ready || !cur?.go) return;
   const c = $('gl'), W = innerWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, 2);
   if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); }
   gl.viewport(0, 0, c.width, c.height); const [sx, sy] = lens(), y = rad(P.yaw), u = rad(P.up);
   gl.uniform2f(U.s, sx, sy); gl.uniform4f(U.r, Math.cos(u), Math.sin(u), Math.cos(y), Math.sin(y)); gl.drawArrays(gl.TRIANGLES, 0, 3);
-  for (const b of $('spots').children) {       // метки держатся за свои места в зале
+  const busy = [], top = $('head').offsetHeight - 14, low = $('line').getBoundingClientRect().top - 30;
+  for (const b of $('spots').children) {       // метки держатся за свои места в зале, ближние важнее: дальняя уступает место и поднимается выше
     const a = rad(b.s.yaw - P.yaw), v = rad(b.s.up), X = Math.sin(a) * Math.cos(v), Y0 = Math.sin(v), Z0 = Math.cos(a) * Math.cos(v), Z = Z0 * Math.cos(u) + Y0 * Math.sin(u), Y = Y0 * Math.cos(u) - Z0 * Math.sin(u);
-    const on = Z > .15, px = (X / Z / sx + 1) * W / 2, py = (1 - Y / Z / sy) * H / 2;
-    b.hidden = !(on && px > -90 && px < W + 90); if (!b.hidden) b.style.transform = `translate(${px}px,${py}px) translate(-50%,-50%)`;
+    let px = (X / Z / sx + 1) * W / 2; const on = Z > .15, py = (1 - Y / Z / sy) * H / 2;
+    b.hidden = !(on && px > -70 && px < W + 70); if (b.hidden) continue;
+    const w = b.w ||= b.offsetWidth; px = Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, px)); let to = Math.max(top, Math.min(low, py));
+    for (const [bx, by, bw] of busy) if (Math.abs(bx - px) < (bw + w) / 2 + 8 && Math.abs(by - to) < 52) to = by - 52;
+    busy.push([px, to, w]); b.style.transform = `translate(${px}px,${to}px) translate(-50%,-50%)`;
   }
 }
 let raf = 0, last = 0;
 function run(t) {
   raf = 0; const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; let go = false;
-  if (P.auto) { P.yaw += 5 * dt; go = true; }
+  if (P.auto) { P.end ||= t + 24000; P.auto = t < P.end; P.yaw += P.wide * Math.PI / 24 * Math.sin((1 - (P.end - t) / 24000) * 2 * Math.PI) * dt; go = true; }       // за 24 секунды вправо и обратно к лучшему виду
+  if (P.to !== null) { const d = ((P.to - P.yaw) % 360 + 540) % 360 - 180; P.yaw += d * (1 - Math.exp(-3 * dt)); P.up += (-5 - P.up) * (1 - Math.exp(-3 * dt)); if (Math.abs(d) < .4) P.to = null; go = true; }
   if (!hold.size && Math.hypot(P.vx, P.vy) > .5) { P.yaw += P.vx * dt; P.up = Math.max(-80, Math.min(80, P.up + P.vy * dt)); const k = Math.exp(-3.4 * dt); P.vx *= k; P.vy *= k; go = true; }
-  draw(); if (go && cur?.pano) raf = requestAnimationFrame(run);
+  draw(); if (go && cur?.go) raf = requestAnimationFrame(run);
 }
 const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(run); } };
 const hold = new Map(); let gap = 0, seen = 0;
-const grab = e => { $('gl').setPointerCapture(e.pointerId); hold.set(e.pointerId, [e.clientX, e.clientY]); P.auto = false; P.vx = P.vy = 0; gap = 0; seen = performance.now(); };
+const grab = e => { $('gl').setPointerCapture(e.pointerId); hold.set(e.pointerId, [e.clientX, e.clientY]); P.auto = false; P.own = true; P.to = null; P.vx = P.vy = 0; gap = 0; $('hint').hidden = true; seen = performance.now(); };
 $('gl').addEventListener('pointerdown', grab);
 let tap = null;       // палец лёг на метку: коротко нажал, значит переход; потянул, значит поворот
 $('spots').addEventListener('pointerdown', e => { tap = [e.pointerId, e.clientX, e.clientY]; });
@@ -184,48 +216,64 @@ $('gl').addEventListener('pointermove', e => {
 });
 for (const n of ['pointerup', 'pointercancel']) $('gl').addEventListener(n, e => { hold.delete(e.pointerId); gap = 0; const f = performance.now() - seen > 90 || calm ? 0 : Math.min(1, 120 / (Math.hypot(P.vx, P.vy) || 1)); P.vx *= f; P.vy *= f; kick(); });
 function zoom(k) { P.fov = Math.max(38, Math.min(104, P.fov * k)); kick(); }
-$('gl').addEventListener('wheel', e => { e.preventDefault(); P.auto = false; zoom(Math.exp(e.deltaY * .0012)); }, {passive: false});
+$('gl').addEventListener('wheel', e => { e.preventDefault(); P.auto = false; P.own = true; zoom(Math.exp(e.deltaY * .0012)); }, {passive: false});
 $('gl').addEventListener('keydown', e => {
   const d = {ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, 5], ArrowDown: [0, -5]}[e.key]; if (!d) return;
-  e.preventDefault(); e.stopPropagation(); P.auto = false; P.yaw += d[0]; P.up = Math.max(-80, Math.min(80, P.up + d[1])); kick();
+  e.preventDefault(); e.stopPropagation(); P.auto = false; P.own = true; P.to = null; $('hint').hidden = true; P.yaw += d[0]; P.up = Math.max(-80, Math.min(80, P.up + d[1])); kick();
 });
-async function round(v) {
-  const my = ++tok, t = setTimeout(() => { $('wait').hidden = false; }, 300);
+const spots = p => p.go.map(g => {       // метка стоит над полом там, куда ведёт
+  const [id, gx, gy] = [].concat(g), q = PLACES.find(o => o.id === id); if (q.v && q.v !== kind) return 0;
+  const [x, y] = at(p), [tx, ty] = gx === undefined ? at(q) : [gx, gy], dx = tx - x, dy = ty - y, b = document.createElement('button');
+  b.textContent = q.n; b.s = {yaw: Math.atan2(dx, dy) / rad(1), up: -Math.atan2(.8, Math.hypot(dx, dy)) / rad(1)}; b.far = Math.hypot(dx, dy); b.onclick = () => open(q, {keep: true, came: true}); return b;
+}).filter(Boolean).sort((a, b) => a.far - b.far);
+async function round(p, keep, came) {
+  const my = ++tok, name = file(p), t = setTimeout(() => { $('wait').hidden = false; }, 300);
   try {
     if (!gl && !start()) throw 0;
-    P.ready = false; const s = await load(v.small, true); if (my !== tok) return;
+    const s = await load(name + '-s.jpg', true); if (my !== tok) return;
+    if (!keep) { P.yaw = p.look; P.up = -5; P.fov = 88; P.end = 0; P.wide = p.turn ?? 36; P.auto = !calm && !P.own; } if (came) P.auto = false; P.vx = P.vy = 0; P.to = null;
+    if (!calm) $('gl').animate([{opacity: .25}, {opacity: 1}], 280);
     $('pic').hidden = true; $('gl').hidden = false; $('back').style.backgroundImage = 'none'; $('wait').hidden = true; clearTimeout(t);
-    $('spots').replaceChildren(...SPOTS.map(s => { const b = document.createElement('button'), w = VIEWS.find(x => x.id === s.to); b.textContent = w.n; b.s = s; b.onclick = () => open(w); return b; }));
-    skin(s); kick(); const i = await load(v.pano, true); if (my === tok) skin(i);
-  } catch { if (my === tok) { $('gl').hidden = true; open(VIEWS.find(x => x.id === 'zal')); } }
+    $('spots').replaceChildren(...spots(p)); skin(s);
+    if (came && ![...$('spots').children].some(b => !b.hidden)) { P.auto = false; if (calm) P.yaw = p.look; else P.to = p.look; }       // пришли, а впереди стена: взгляд сам поворачивается к лучшему виду
+    kick();
+    const i = await load(name + '.jpg', true); if (my !== tok) return; skin(i);
+    for (const g of p.go) { const q = PLACES.find(o => o.id === [].concat(g)[0]); if (!q.v || q.v === kind) load(file(q) + '-s.jpg', true).catch(() => {}); }
+  } catch { if (my === tok && !P.ready) { $('gl').hidden = true; open(PHOTOS[1]); } else if (my === tok) $('cap').textContent = 'Место не загрузилось. Проверьте связь и нажмите ещё раз.'; }
   finally { clearTimeout(t); if (my === tok) $('wait').hidden = true; }
 }
 
 /* ---------- переключение ---------- */
-function open(v, quiet) {
-  cur = v; $('cap').textContent = pick(v.t); $('facts').textContent = FACTS[kind];
+function open(v, {quiet, keep, came} = {}) {
+  cur = v; if (v.go) place = v; else if (v !== PLAN) shot = v;
+  $('cap').textContent = pick(v.t); $('facts').textContent = FACTS[kind];
   for (const k of ['plain', 'bar']) $(k).setAttribute('aria-pressed', k === kind);
-  const all = list(); $('nav').replaceChildren(...all.map(w => { const b = document.createElement('button'); b.textContent = w.n; b.setAttribute('aria-pressed', w === v); b.onclick = () => open(w); return b; }), info);
-  const on = $('nav').children[all.indexOf(v)], n = $('nav'); n.scrollTo({left: on.offsetLeft - n.offsetLeft - (n.clientWidth - on.offsetWidth) / 2, behavior: quiet || calm ? 'auto' : 'smooth'});
-  if (!quiet) try { history.replaceState(null, '', '#' + v.id); } catch {}
-  v.pano ? round(v) : photo(v);
-  const nx = all[(all.indexOf(v) + 1) % all.length]; if (!nx.pano) setTimeout(() => cur === v && load(pick(nx.f)).catch(() => {}), 900);
+  for (const [k, on] of [['walk', v.go], ['foto', !v.go && v !== PLAN], ['plan', v === PLAN]]) $(k).setAttribute('aria-pressed', !!on);
+  const all = list(), n = $('nav'); n.hidden = $('prev').hidden = $('next').hidden = !all.length;
+  n.replaceChildren(...all.map(w => { const b = document.createElement('button'); b.textContent = w.n; b.setAttribute('aria-pressed', w === v); b.onclick = () => open(w); return b; }));
+  const on = n.children[all.indexOf(v)]; if (on) n.scrollTo({left: on.offsetLeft - n.offsetLeft - (n.clientWidth - on.offsetWidth) / 2, behavior: quiet || calm ? 'auto' : 'smooth'});
+  if (!quiet) try { history.replaceState(null, '', '#' + v.id + (kind === 'bar' ? '-bar' : '')); } catch {}
+  $('hint').hidden ||= !v.go || came; v.go ? round(v, keep, came) : photo(v);
+  const nx = all[(all.indexOf(v) + 1) % all.length]; if (nx?.f) setTimeout(() => cur === v && load(pick(nx.f)).catch(() => {}), 900);
 }
-const step = d => { const a = list(); open(a[(a.indexOf(cur) + d + a.length) % a.length]); };
-const info = document.createElement('button'); info.textContent = 'О модели'; info.onclick = () => $('about').showModal();
+const step = d => { const a = list(); if (a.length) open(a[(a.indexOf(cur) + d + a.length) % a.length]); };
+$('info').onclick = () => $('about').showModal();
 $('close').onclick = () => $('about').close(); $('about').onclick = e => { if (e.target === $('about')) $('about').close(); };
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+$('walk').onclick = () => { if (!cur.go) open(place); }; $('foto').onclick = () => { if (cur.go || cur === PLAN) open(shot); }; $('plan').onclick = () => open(PLAN);
+const twin = (L, v) => !v.v || v.v === kind ? v : L.find(x => x.id === {'o-neon': 'o-stoika', 'o-stoika': 'o-neon', neon: 'stoika'}[v.id]) || L[1];       // то же место в другом варианте
 for (const k of ['plain', 'bar']) $(k).onclick = () => {
-  if (k === kind) return; kind = k;
-  const twin = {krug: 'zal', neon: 'stoika', okno: 'zal', stoika: 'zal'}[cur.id]; open(list().includes(cur) ? cur : VIEWS.find(v => v.id === twin));
+  if (k === kind) return; const was = place; kind = k; place = twin(PLACES, place); shot = twin(PHOTOS, shot);
+  open(cur.go ? place : cur === PLAN ? PLAN : shot, {keep: place === was});       // место то же: взгляд остаётся; другое: сразу к его лучшему виду
 };
 addEventListener('keydown', e => { if ($('about').open) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
-addEventListener('resize', () => { fit(); draw(); });
+addEventListener('resize', () => { cur === PLAN && PLAN.up !== tall() ? photo(PLAN) : fit(); draw(); });
 function byHash() {
-  const v = VIEWS.find(x => '#' + x.id === location.hash); if (v && v !== cur) { if (v.v) kind = v.v; open(v, true); } return v;
+  const h = decodeURIComponent(location.hash.slice(1)).replace(/^krug$/, 'o-seredina'), id = h.replace(/-bar$/, ''), v = [...PLACES, ...PHOTOS, PLAN].find(x => x.id === id); if (!v) return;
+  const k = v.v || (h === id ? 'plain' : 'bar'); if (v !== cur || k !== kind) { kind = k; place = twin(PLACES, place); shot = twin(PHOTOS, shot); open(v, {quiet: true}); } return v;
 }
 addEventListener('hashchange', byHash);
-if (!byHash()) open(VIEWS[0], true);
+if (!byHash()) open(place, {quiet: true});
 }
 </script>
 </body>
